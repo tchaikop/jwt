@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import api from "./api/api";
 import BoardList from "./pages/BoardList";
+import BoardWrite from "./pages/BoardWrite";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 
@@ -45,8 +46,21 @@ function App() {
           <button type="button" onClick={handleLogout}>
             로그 아웃
           </button>
+          <button type="button" onClick={() => setPage("write")}>
+            글쓰기
+          </button>
+          {page === "write" && (
+            <button type="button" onClick={() => setPage("home")}>
+              목록으로
+            </button>
+          )}
           <hr />
-          <BoardList />
+
+          {page === "write" ? (
+            <BoardWrite onCreated={() => setPage("home")} />
+          ) : (
+            <BoardList />
+          )}
         </div>
       ) : (
         <div>
